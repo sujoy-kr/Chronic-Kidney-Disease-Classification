@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CKD Results Explorer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edf4f1; color: #172e2c; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: auto; padding: 48px 24px; }
+  header { margin-bottom: 24px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; }
+  h2 { margin: 0 0 12px; font-size: 1.2rem; }
+  p { margin: 6px 0; }
+  a { color: #086a59; }
+  .dashboard { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+  section { border: 1px solid #c8ddd5; border-radius: 16px; background: white; padding: 24px; }
+  label { display: block; margin-top: 16px; font-weight: 650; }
+  select { width: 100%; padding: 10px; border: 1px solid #78938c; border-radius: 8px; background: white; color: inherit; font: inherit; }
+  input[type="range"] { width: 100%; accent-color: #087a64; }
+  button { margin-top: 12px; padding: 8px 12px; border: 1px solid #78938c; background: #f3f8f6; color: inherit; border-radius: 8px; font: inherit; cursor: pointer; }
+  .muted, caption { color: #476660; font-size: .9rem; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 20px; }
+  dl div { background: #edf7f3; padding: 10px; border-radius: 8px; }
+  dt { font-size: .86rem; }
+  dd { margin: 2px 0 0; font-size: clamp(1rem, 3vw, 1.55rem); font-weight: 750; }
+  table { width: 100%; border-spacing: 5px; text-align: center; }
+  caption { text-align: left; margin-bottom: 5px; }
+  td { background: #eaf4f1; border-radius: 6px; padding: 8px 4px; }
+  td strong, td span { display: block; }
+  td strong { font-size: 1.3rem; }
+  td span, th { font-size: .8rem; }
+  .missed { background: #fff1e7; color: #7d321a; }
+  footer { margin-top: 16px; }
+  @media (max-width: 680px) {
+    main { padding: 24px 14px; }
+    .dashboard { grid-template-columns: 1fr; }
+    section { padding: 16px; }
+  }
+</style>
+<script src="assets/results.js" defer></script>
+<script src="assets/explorer.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>CKD Results Explorer</h1>
+    <p>Compare two preprocessing workflows on the same held-out test set.</p>
+  </header>
+  <noscript><p>Enable JavaScript to explore the results.</p></noscript>
+  <div class="dashboard">
+    <section aria-labelledby="settings">
+      <h2 id="settings">Experiment settings</h2>
+      <label for="pipeline">Preprocessing workflow</label>
+      <select id="pipeline"></select>
+      <p id="model" class="muted"></p>
+      <label for="threshold">CKD score threshold <output id="threshold-value" for="threshold"></output></label>
+      <input id="threshold" type="range" min="0" max="1" step="0.01" value="0.50">
+      <p id="threshold-description" class="muted"></p>
+      <button id="reset" type="button">Restore model default</button>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">Held-out results</h2>
+      <dl aria-live="polite">
+        <div><dt>CKD recall</dt><dd id="recall"></dd></div>
+        <div><dt>Precision</dt><dd id="precision"></dd></div>
+        <div><dt>Missed CKD</dt><dd id="missed"></dd></div>
+      </dl>
+      <table>
+        <caption>Confusion matrix</caption>
+        <thead>
+          <tr><th scope="col">Actual</th><th scope="col">Predicted no CKD</th><th scope="col">Predicted CKD</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">No CKD</th><td><strong id="tn"></strong><span>True negatives</span></td><td><strong id="fp"></strong><span>False positives</span></td></tr>
+          <tr><th scope="row">CKD</th><td class="missed"><strong id="fn"></strong><span>Missed CKD</span></td><td><strong id="tp"></strong><span>Detected CKD</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <footer class="muted">CSE366 AI Engineering lab project. Educational demo using a small held-out sample.</footer>
+</main>
+</body>
+</html>
