@@ -7,6 +7,8 @@ This Jupyter notebook compares six classifiers for predicting chronic kidney dis
 - [chronic_kidney_disease_classification.ipynb](chronic_kidney_disease_classification.ipynb) contains the data exploration, model training, and evaluation.
 - [kidney_disease.csv](kidney_disease.csv) contains 400 records with 24 predictors, a record ID, and a binary target. After trimming label whitespace, 250 records are labeled CKD and 150 are labeled non-CKD. The predictors contain 1,012 missing values after normalizing blank and question-mark entries. The dataset is documented by the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/336/chronic%2Bkidney%2Bdisease).
 
+Download the CSV from [Chronic Kidney Disease on Kaggle](https://www.kaggle.com/datasets/mansoordaku/ckdisease?resource=download).
+
 ## Run locally
 
 From the repository root, use Python 3.12 and install the notebook dependencies in a virtual environment.
